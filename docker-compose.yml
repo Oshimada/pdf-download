@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  pdf-downloader:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: doj-pdf-downloader:latest
+    container_name: doj-pdf-downloader
+    volumes:
+      # Mount output directory for downloaded PDFs
+      - ../downloaded_pdfs:/data
+    # Override command to customize datasets and workers
+    command: ["--output", "/data", "--datasets", "8", "9", "10", "11", "--workers", "10"]
+    # Restart policy in case of network issues
+    restart: "no"
